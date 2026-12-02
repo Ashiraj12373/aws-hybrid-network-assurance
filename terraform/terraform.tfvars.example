@@ -1,0 +1,14 @@
+aws_region                = "us-east-1"
+name_prefix               = "net-assurance"
+environment               = "portfolio-lab"
+hub_vpc_cidr              = "10.0.0.0/16"
+spoke_vpc_cidr            = "10.20.0.0/16"
+az_count                  = 2
+admin_cidr                = "203.0.113.10/32"
+enable_nat_gateways       = false
+enable_spoke_egress       = false
+enable_site_to_site_vpn   = false
+customer_gateway_ip       = ""
+customer_gateway_bgp_asn  = 65000
+flow_log_retention_days   = 30
+on_prem_cidrs             = [] # e.g. ["172.16.0.0/16"] when VPN is enabled

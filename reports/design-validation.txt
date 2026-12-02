@@ -1,0 +1,34 @@
+Design: AWS hybrid hub-and-spoke network assurance
+Automated policy checks: 30
+PASS  project_name - Project metadata is present
+PASS  multi_az - AZ count: 2; expected 2 or 3
+PASS  hub_cidr_valid - hub CIDR 10.0.0.0/16 is canonical
+PASS  spoke_cidr_valid - spoke CIDR 10.20.0.0/16 is canonical
+PASS  vpc_cidrs_non_overlapping - Hub 10.0.0.0/16 / spoke 10.20.0.0/16
+PASS  hub_public_subnets_az_coverage - 2 subnets for 2 AZs
+PASS  hub_public_subnets_0_valid - 10.0.0.0/24 is within 10.0.0.0/16
+PASS  hub_public_subnets_1_valid - 10.0.1.0/24 is within 10.0.0.0/16
+PASS  hub_private_subnets_az_coverage - 2 subnets for 2 AZs
+PASS  hub_private_subnets_0_valid - 10.0.16.0/24 is within 10.0.0.0/16
+PASS  hub_private_subnets_1_valid - 10.0.17.0/24 is within 10.0.0.0/16
+PASS  hub_subnets_non_overlapping - Overlapping subnet pairs: []
+PASS  spoke_private_subnets_az_coverage - 2 subnets for 2 AZs
+PASS  spoke_private_subnets_0_valid - 10.20.16.0/24 is within 10.20.0.0/16
+PASS  spoke_private_subnets_1_valid - 10.20.17.0/24 is within 10.20.0.0/16
+PASS  spoke_subnets_non_overlapping - Overlapping subnet pairs: []
+PASS  tgw_bgp_asn_valid - Transit Gateway ASN: 64520
+PASS  tgw_route_hub_present - Route for 10.0.0.0/16 targets hub
+PASS  tgw_route_spoke_present - Route for 10.20.0.0/16 targets spoke
+PASS  tgw_route_targets_valid - Unknown targets: []
+PASS  spoke_egress_route_coherent - Spoke default egress requires a TGW default route and NAT egress in the hub
+PASS  vpn_disabled_by_default - Site-to-site VPN is opt-in
+PASS  security_group_ingress_present - 2 ingress rules
+PASS  ingress_0_not_world_open - HTTPS from shared-services hub: 10.0.0.0/16
+PASS  ingress_1_not_world_open - Restricted administrator SSH: 203.0.113.10/32
+PASS  ingress_1_ssh_restricted - SSH source 203.0.113.10/32; at least /24 restriction required
+PASS  flow_logs_enabled - VPC Flow Logs must be enabled
+PASS  flow_logs_all_traffic - Traffic type: ALL
+PASS  flow_logs_retention - Retention: 30 days; minimum 30
+PASS  flow_logs_encrypted - Encryption: aws-managed
+
+Result: 30/30 checks passed

@@ -1,0 +1,68 @@
+{
+  "project": "AWS hybrid hub-and-spoke network assurance",
+  "aws_region": "us-east-1",
+  "availability_zone_count": 2,
+  "vpcs": {
+    "hub": {
+      "cidr": "10.0.0.0/16",
+      "public_subnets": [
+        "10.0.0.0/24",
+        "10.0.1.0/24"
+      ],
+      "private_subnets": [
+        "10.0.16.0/24",
+        "10.0.17.0/24"
+      ]
+    },
+    "spoke": {
+      "cidr": "10.20.0.0/16",
+      "private_subnets": [
+        "10.20.16.0/24",
+        "10.20.17.0/24"
+      ]
+    }
+  },
+  "transit_gateway": {
+    "bgp_asn": 64520,
+    "routes": [
+      {
+        "destination": "10.0.0.0/16",
+        "target": "hub"
+      },
+      {
+        "destination": "10.20.0.0/16",
+        "target": "spoke"
+      }
+    ]
+  },
+  "security_group_ingress": [
+    {
+      "protocol": "tcp",
+      "from_port": 443,
+      "to_port": 443,
+      "cidr": "10.0.0.0/16",
+      "purpose": "HTTPS from shared-services hub"
+    },
+    {
+      "protocol": "tcp",
+      "from_port": 22,
+      "to_port": 22,
+      "cidr": "203.0.113.10/32",
+      "purpose": "Restricted administrator SSH"
+    }
+  ],
+  "flow_logs": {
+    "enabled": true,
+    "traffic_type": "ALL",
+    "retention_days": 30,
+    "encryption": "aws-managed"
+  },
+  "features": {
+    "nat_gateway_enabled": false,
+    "spoke_default_route_to_hub": false,
+    "site_to_site_vpn_enabled": false,
+    "customer_gateway_ip": null,
+    "customer_gateway_bgp_asn": 65000,
+    "on_prem_cidrs": []
+  }
+}

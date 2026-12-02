@@ -1,0 +1,12 @@
+[project]
+name = "aws-hybrid-network-assurance"
+version = "1.0.0"
+description = "Terraform hub-and-spoke network blueprint with offline policy checks and VPC Flow Logs analysis"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100

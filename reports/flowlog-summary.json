@@ -1,0 +1,11 @@
+{
+  "records_parsed": 12,
+  "accepted_records": 6,
+  "rejected_records": 6,
+  "total_bytes": 44020,
+  "unique_source_ips": 11,
+  "rejected_source_ips": 5,
+  "rejected_management_port_attempts": 5,
+  "malformed_lines": 0,
+  "skipped_lines": 1
+}
